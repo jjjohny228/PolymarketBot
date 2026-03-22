@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymarket-copybot"
+version = "0.1.0"
+description = "Production-style Polymarket whale copy-trading bot with Telegram control plane"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiogram>=3.15.0,<4",
+  "certifi>=2025.1.31",
+  "fastapi>=0.116.1,<0.117",
+  "httpx>=0.28.1,<0.29",
+  "python-multipart>=0.0.20,<0.1",
+  "python-dotenv>=1.0.1,<2",
+  "py-clob-client>=0.24.0",
+  "typer>=0.15.2,<0.16",
+  "uvicorn>=0.35.0,<0.36",
+  "websockets>=15.0.1,<16",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.5,<9",
+]
+
+[project.scripts]
+polymarket-copybot = "polymarket_copybot.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
